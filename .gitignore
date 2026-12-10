@@ -1,0 +1,16 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+var/
+/models/
+*.ubj
+*.onnx
+*.safetensors
+*.joblib
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.log
+.env
+.streamlit/secrets.toml

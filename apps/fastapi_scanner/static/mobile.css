@@ -1,0 +1,73 @@
+:root {
+  background: #eef2f6;
+  color: #152438;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+header {
+  margin-bottom: 1.25rem;
+}
+
+h1, h2, p {
+  margin: 0 0 0.5rem;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #c7d2de;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+button, .upload {
+  border: 1px solid #285673;
+  border-radius: 0.4rem;
+  background: #f2f8fa;
+  color: #163b53;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+input {
+  max-width: 100%;
+}
+
+video {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: #122234;
+  border-radius: 0.4rem;
+}
+
+pre {
+  margin-bottom: 0;
+  padding: 0.65rem;
+  background: #eef2f6;
+  border-radius: 0.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[hidden] {
+  display: none !important;
+}

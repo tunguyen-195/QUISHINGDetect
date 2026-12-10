@@ -1,0 +1,13 @@
+anyio==4.16.0
+fastapi==0.166.0
+httpx==0.29.0
+numpy==2.2.6
+Pillow==13.0.0
+python-multipart==0.0.34
+scikit-learn==1.8.0
+scipy==1.16.3
+streamlit==1.68.0
+tldextract==5.3.1
+uvicorn==0.56.0
+xgboost==3.1.2
+zxing-cpp==3.2.1

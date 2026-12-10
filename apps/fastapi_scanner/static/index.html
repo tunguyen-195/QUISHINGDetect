@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quishing QR Scanner</title>
+  <link rel="stylesheet" href="/static/mobile.css">
+  <script defer src="/static/mobile.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Quishing QR Scanner</h1>
+      <p>Đọc nội dung từ ảnh QR. Trang này không mở liên kết trong mã.</p>
+    </header>
+    <section aria-label="Ảnh mã QR">
+      <div class="actions">
+        <label class="upload" for="image">Chọn ảnh</label>
+        <input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+        <button id="start" type="button">Bật camera</button>
+        <button id="capture" type="button" hidden>Chụp và đọc</button>
+        <button id="stop" type="button" hidden>Dừng camera</button>
+      </div>
+      <p id="notice" role="status">Định dạng PNG, JPEG hoặc WebP, tối đa 5 MB.</p>
+      <video id="video" playsinline muted hidden></video>
+    </section>
+    <section id="result" aria-live="polite" aria-labelledby="status" hidden>
+      <h2 id="status"></h2>
+      <p id="explanation"></p>
+      <p id="score" hidden></p>
+      <pre id="payload" hidden></pre>
+    </section>
+  </main>
+</body>
+</html>
