@@ -2,33 +2,67 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6f5">
   <title>Quishing QR Scanner</title>
   <link rel="stylesheet" href="/static/mobile.css">
   <script defer src="/static/mobile.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Quishing QR Scanner</h1>
-      <p>Đọc nội dung từ ảnh QR. Trang này không mở liên kết trong mã.</p>
-    </header>
-    <section aria-label="Ảnh mã QR">
-      <div class="actions">
-        <label class="upload" for="image">Chọn ảnh</label>
-        <input id="image" type="file" accept="image/png,image/jpeg,image/webp">
-        <button id="start" type="button">Bật camera</button>
-        <button id="capture" type="button" hidden>Chụp và đọc</button>
-        <button id="stop" type="button" hidden>Dừng camera</button>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zm6 0v6h-6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="8" r="1"/><path d="m3 17 5-5 4 4 3-3 6 6"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 6-4v12l-6-4z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 7h3v3H7zm7 0h3v3h-3zM7 14h3v3H7zm7 0v3h3"/></symbol>
+    <symbol id="i-result" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15v-3m5 3V8m5 7v-5"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="bar-inner">
+      <div class="brand"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <div><h1>Quishing QR Scanner</h1><p>Kiểm tra nội dung mã QR</p></div>
       </div>
-      <p id="notice" role="status">Định dạng PNG, JPEG hoặc WebP, tối đa 5 MB.</p>
-      <video id="video" playsinline muted hidden></video>
+      <span id="badge" class="badge">Sẵn sàng</span>
+    </div>
+  </header>
+  <main>
+    <section class="scanner" aria-label="Quét mã QR">
+      <div class="stage">
+        <video id="video" playsinline muted hidden></video>
+        <img id="preview" alt="Ảnh vừa quét" hidden>
+        <div class="stage-label"><span class="led"></span> KHUNG QUÉT</div>
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="placeholder" id="placeholder">
+          <svg class="scan-icon icon" aria-hidden="true"><use href="#i-qr"/></svg>
+          <strong>Đặt mã QR vào khung</strong>
+          <span>Chụp ảnh hoặc chọn ảnh có sẵn.</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="actions" id="sources">
+          <label class="action primary"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Chụp ảnh<input id="photo" type="file" accept="image/png,image/jpeg,image/webp" capture="environment"></label>
+          <label class="action"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>Chọn ảnh<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="start" class="action" type="button"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>Bật camera</button>
+        </div>
+        <div class="camera-actions" id="camera-actions" hidden>
+          <button id="capture" class="action primary" type="button" hidden>Chụp và đọc</button>
+          <button id="stop" class="action" type="button">Dừng camera</button>
+        </div>
+      </div>
+      <p id="notice" class="notice" role="status">PNG, JPEG hoặc WebP · Tối đa 5 MB</p>
     </section>
-    <section id="result" aria-live="polite" aria-labelledby="status" hidden>
-      <h2 id="status"></h2>
-      <p id="explanation"></p>
-      <p id="score" hidden></p>
-      <pre id="payload" hidden></pre>
+    <section class="panel" aria-label="Kết quả phân tích">
+      <div class="panel-head"><svg class="icon" aria-hidden="true"><use href="#i-result"/></svg><h2>Kết quả phân tích</h2></div>
+      <div id="empty"><strong>Chưa có kết quả</strong><p>Sau khi quét, nội dung mã sẽ hiển thị ở đây. Ứng dụng không tự mở liên kết.</p></div>
+      <div id="result" aria-live="polite" hidden>
+        <h3 id="status"></h3>
+        <p id="explanation"></p>
+        <dl id="score" hidden>
+          <div><dt>Điểm nguy cơ</dt><dd id="risk-value"></dd></div>
+          <div><dt>Ngưỡng cảnh báo</dt><dd id="threshold"></dd></div>
+        </dl>
+        <div class="decoded" id="decoded" hidden><h4 id="payload-label">Nội dung mã</h4><div id="payload" dir="auto"></div></div>
+      </div>
     </section>
   </main>
 </body>

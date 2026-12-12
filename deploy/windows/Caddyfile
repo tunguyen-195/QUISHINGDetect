@@ -18,4 +18,21 @@
 		}
 		respond 404
 	}
+	handle_errors 401 {
+		@page {
+			method GET
+			path / /mobile
+		}
+		handle @page {
+			header Content-Type "text/html; charset=utf-8"
+			header Cache-Control "no-store"
+			header WWW-Authenticate "Basic realm=\"restricted\""
+			respond "<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'><title>Đăng nhập | Quishing QR Scanner</title><main><h1>Cần đăng nhập</h1><p>Nếu chưa thấy hộp đăng nhập, hãy sao chép địa chỉ này và mở trực tiếp trong Safari hoặc Chrome.</p><p>Dùng tài khoản và mật khẩu demo do người trình diễn cung cấp.</p></main></html>" 401
+		}
+		handle {
+			header Cache-Control "no-store"
+			header WWW-Authenticate "Basic realm=\"restricted\""
+			respond 401
+		}
+	}
 }

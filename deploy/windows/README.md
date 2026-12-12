@@ -89,3 +89,11 @@ Trước khi mở Internet, Ctrl+C ở A rồi chạy lại **Run** và **Local*
 4. Gửi URL và thông tin truy cập qua kênh riêng. Trên điện thoại thật dùng Safari/Chrome, mở URL HTTPS qua Wi-Fi, đăng nhập và upload ảnh 01. **Tắt Wi-Fi**, mở lại trên 4G/5G hoặc mạng ngoài độc lập; thử upload, cấp quyền camera và chụp cùng QR trên laptop/giấy. Đối chiếu điểm 0.156. Không dùng địa chỉ localhost/IP laptop cho camera điện thoại. Nếu chưa có điện thoại/người thử, ghi `NOT_RUN`; chưa nghiệm thu toàn bộ.
 5. Cuối buổi, Ctrl+C **Tunnel → Gateway → Run** trong đúng terminal; thử tải mới URL cũ từ mạng ngoài để xác nhận không còn trả trang scanner. Từ gốc clone chạy `powershell -NoProfile -ExecutionPolicy Bypass -File .\deploy\windows\station.ps1 Listeners`: không còn listener của phiên. Lần sau chạy Run → Local → Gateway → Tunnel → Public; không tạo lại DB. Nếu diễn tập trước buổi demo, mở phiên mới, kiểm lại URL mới rồi để chạy đến khi kết thúc buổi.
 6. Ghi kết quả riêng ở `state\handoff-result.md`: Git SHA, hash ZIP, phiên bản công cụ, test, hai lần restart/check, điểm, bằng chứng HTTPS/Wi-Fi/4G/camera, trạng thái sau thu hồi và cách chạy lại. `PASS` khi mọi bước đã thử thành công; thiếu thiết bị ghi `PARTIAL`, có lỗi chặn ghi `BLOCKED`. Đối chiếu các file `state\install.json` và `state\{local,gateway,public}-*.json`. Không ghi mật khẩu, token hay chia sẻ link tạm công khai; kiểm `git status --porcelain --untracked-files=all` rỗng. Không stage hoặc push ZIP, model, DB hay kết quả demo.
+
+**Dùng nhiều điện thoại:** dùng chung đúng link `Phone (HTTPS)` của phiên đang chạy.
+Mỗi máy tự đăng nhập bằng tài khoản `demo` và mật khẩu của phiên; không cần đăng xuất
+máy thứ nhất. Nếu máy thứ hai chỉ hiện trang trắng khi mở link trong ứng dụng nhắn tin,
+sao chép nguyên URL, mở Safari hoặc Chrome từ màn hình chính rồi dán vào thanh địa chỉ.
+Nếu vẫn lỗi, so sánh trên hai máy cùng thời điểm: hộp đăng nhập/401 là đã đến cổng xác thực;
+lỗi DNS hoặc lỗi Cloudflare cần kiểm URL, mạng và connector trên laptop.
+Trang hướng dẫn 401 chỉ hiển thị nếu trình duyệt cho phép hiển thị nội dung phản hồi đó.

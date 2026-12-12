@@ -78,6 +78,9 @@ def check(kind, public_url=None, password=None, username=None):
                 r = c.request(method,gate+path)
                 need(r.status_code == 401 and r.headers.get("www-authenticate","").lower().startswith("basic"),
                      "Gateway not protected, intercepted or unreachable; stop tunnel")
+                if path == "/":
+                    need("text/html" in r.headers.get("content-type","") and "Safari" in r.text,
+                         "Missing sign-in instructions on the protected mobile page")
             auth = ("demo", password or getpass("Demo gateway password: "))
             def auth_page(path):
                 return c.get(gate + path, auth=auth)
