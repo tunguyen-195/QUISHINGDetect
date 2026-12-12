@@ -2,6 +2,18 @@
 
 Quy trình này chạy API, Streamlit và trang quét điện thoại với model v1.0.0. Khách demo chỉ truy cập trang quét qua HTTPS có mật khẩu. Streamlit, API quản trị và SQLite ở máy chủ. Cần một gói model do chủ dự án chuyển **riêng**; repo không có trọng số hay liên kết tải công khai.
 
+## Chạy tất cả bằng một lệnh
+
+Sau khi clone và đặt đúng **một** ZIP ở gốc như mục 2, mở Windows Terminal tương tác tại đó:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run-demo.ps1
+```
+
+Lần đầu, lệnh dùng WinGet để cài công cụ còn thiếu, xác minh ZIP, cài venv và chạy bộ test. Chủ máy nhập mật khẩu cho `qr-admin` (từ 12 ký tự) và mật khẩu riêng cho tài khoản xem `demo` (16–64 ký tự ASCII không khoảng trắng). Các lần sau chạy lại **cùng lệnh, cùng checkout, cùng thư mục trạng thái**: giữ DB/lịch sử, nhập mật khẩu quản trị cũ và chọn mật khẩu xem cho phiên mới. Giữ ZIP ở gốc để kiểm lại model và fixtures. Nếu chuyển sang commit mới, dùng một `QR_DEMO_BASE` mới ngoài Git; không ghi đè DB cũ. Nếu WinGet không có hoặc bị chính sách chặn, cài phần mềm bằng nguồn chính thức ở mục 1 rồi chạy lại.
+
+Lệnh tự kiểm sáu ảnh qua API/mobile, chạy gateway có mật khẩu, kiểm đúng listener loopback, mở tunnel và kiểm sáu ảnh qua HTTPS. Chỉ sau `PUBLIC_PASS` mới in `Phone (HTTPS)` để giao cho điện thoại. Dùng **Q** hoặc **Ctrl+C** trong cùng cửa sổ để đóng tunnel, gateway và ba dịch vụ. Nếu một bước lỗi thì các dịch vụ do lần chạy này mở sẽ được dừng. Bằng chứng máy nằm ngoài Git ở `state\install.json` và `state\{local,gateway,public}-*.json`; kiểm Wi-Fi/4G/camera thật theo mục 4. Chạy cùng lệnh với `-LocalOnly` để thử toàn bộ phần cục bộ, bao gồm cổng có mật khẩu, khi không muốn kết nối Cloudflare. Các lệnh riêng bên dưới dùng khi cần chẩn đoán; không chạy song song với lệnh tổng.
+
 ## 1. Cài phần mềm và clone
 
 Dùng Windows 10/11 x64 còn được cập nhật, PowerShell 5.1+, SSD cục bộ với ít nhất 4 GiB trống ở nơi cài và chỗ trống cho TEMP/pip. Nên có 8 GiB RAM. Cần quyền cài phần mềm, DNS và HTTPS tới GitHub, PyPI/CDN, nguồn WinGet và Cloudflare. Tunnel cần kết nối **ra** Cloudflare trên cổng 7844 (QUIC/UDP hoặc HTTP2/TCP); điện thoại cần HTTPS/443. Không cần GPU, Docker, Node, máy chủ DB, IP tĩnh hoặc mở cổng router.
@@ -54,7 +66,7 @@ if ($LASTEXITCODE) { throw 'Install failed' }
 
 Git phải báo ZIP được ignore, status rỗng. Installer dùng **chính clone đang mở**. Venv, model, fixtures, DB và biên bản nằm ở `%LOCALAPPDATA%\QUISHINGDetect\windows-demo` (bên ngoài Git). Nếu cần nơi khác, trước khi cài đặt `$env:QR_DEMO_BASE` đến một thư mục **mới** trên SSD ngoài Git, dùng cùng giá trị trong tất cả terminal. Đích có sẵn sẽ không bị ghi đè. Nếu đã cài thành công thì dùng lại trạng thái cũ; nếu cài dở, giữ thư mục cũ để chẩn đoán và chọn đích mới.
 
-Trình cài dùng CPython 3.11 x64, lock Windows, wheel có hash cho FastAPI/Uvicorn, Streamlit, ZXing-C++, Pillow, SciPy, scikit-learn, XGBoost và các thư viện còn lại; SQLite có sẵn trong Python. Cần thấy `pip check` sạch, **26 test pass** của bản này và `LOCAL_INSTALL_PASS`. Nếu thiếu wheel: kiểm đúng Python/kiến trúc/PyPI, không bỏ kiểm hash. Nếu lỗi thiếu DLL MSVC, kiểm [Microsoft VC++ Redistributable x64](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Không cài wheel hoặc DLL từ liên kết lạ.
+Trình cài dùng CPython 3.11 x64, lock Windows, wheel có hash cho FastAPI/Uvicorn, Streamlit, ZXing-C++, Pillow, SciPy, scikit-learn, XGBoost và các thư viện còn lại; SQLite có sẵn trong Python. Cần thấy `pip check` sạch, **29 test pass** (26 kiểm thử scanner và 3 kiểm thử điều phối Windows) của bản này và `LOCAL_INSTALL_PASS`. Nếu thiếu wheel: kiểm đúng Python/kiến trúc/PyPI, không bỏ kiểm hash. Nếu lỗi thiếu DLL MSVC, kiểm [Microsoft VC++ Redistributable x64](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Không cài wheel hoặc DLL từ liên kết lạ.
 
 ## 3. Chạy và kiểm tại laptop
 

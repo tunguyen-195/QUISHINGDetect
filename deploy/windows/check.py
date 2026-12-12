@@ -100,19 +100,22 @@ def check(kind, public_url=None, password=None, username=None):
     print(result["status"], dest)
     return result
 
-def hash_prompt():
+def gateway_password():
     pw = getpass("New gateway password (16-64 printable ASCII chars, different from admin): ")
     need(re.fullmatch(r"[!-~]{16,64}", pw) and pw == getpass("Repeat gateway password: "), "Length/characters/confirmation failed")
+    return pw
+
+def password_hash(pw):
     r = subprocess.run(["caddy","hash-password","--algorithm","bcrypt","--bcrypt-cost","12"],
                        input=(pw+"\n").encode("ascii"),stdout=subprocess.PIPE,check=True)
     value = r.stdout.decode("ascii").strip()
     need(re.fullmatch(r"\$2[aby]\$12\$[./A-Za-z0-9]{53}",value), "Unexpected bcrypt hash")
-    print(value)
+    return value
 
 if __name__ == "__main__":
     need(sys.stdin.isatty(), "Use an interactive Windows terminal; never pipe credentials")
     if sys.argv[1:] == ["new-hash"]:
-        hash_prompt()
+        print(password_hash(gateway_password()))
     elif len(sys.argv) in (2,3):
         check(sys.argv[1], sys.argv[2] if len(sys.argv) == 3 else None)
     else:

@@ -10,7 +10,16 @@ tương thích được cung cấp riêng.
 
 **Demo đầy đủ trên máy Windows mới:** [cài phần mềm, nhập model và mở giao diện điện thoại qua HTTPS](deploy/windows/README.md).
 Clone repo trước, đặt ZIP model do chủ dự án cung cấp **ngay cạnh README này**,
-rồi chạy trình cài trong hướng dẫn. Model, ảnh mẫu và mật khẩu không được đưa lên GitHub.
+rồi mở PowerShell ở gốc clone và chạy:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run-demo.ps1
+```
+
+Lệnh này cài phần còn thiếu, nạp model và khởi động API, Streamlit cùng trang
+mobile qua HTTPS có mật khẩu. URL điện thoại chỉ hiện sau khi kiểm tra thành công.
+Giữ terminal mở; nhấn **Q** hoặc **Ctrl+C** để dừng. Thêm `-LocalOnly` nếu chỉ
+muốn diễn tập tại laptop, không tạo URL Internet.
 
 ## Chạy cục bộ trên Windows
 
