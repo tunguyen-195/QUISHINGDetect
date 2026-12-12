@@ -1,0 +1,21 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+:{$QR_GATE_PORT} {
+	bind 127.0.0.1
+	route {
+		header Cache-Control "private, no-store"
+		basic_auth bcrypt {
+			demo {$QR_DEMO_HASH}
+		}
+		@mobile path / /mobile /health /predict /static/mobile.js /static/mobile.css
+		reverse_proxy @mobile 127.0.0.1:{$QR_MOBILE_PORT} {
+			header_up Host 127.0.0.1
+			header_up -Authorization
+			header_up -Proxy-Authorization
+		}
+		respond 404
+	}
+}

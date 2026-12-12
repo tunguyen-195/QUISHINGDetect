@@ -8,6 +8,10 @@ Repo này chứa mã và kiểm thử. Bản clone mặc định đọc QR (`dec
 và không cần tải model. Chấm điểm URL (`static_risk`) cần gói model cục bộ
 tương thích được cung cấp riêng.
 
+**Demo đầy đủ trên máy Windows mới:** [cài phần mềm, nhập model và mở giao diện điện thoại qua HTTPS](deploy/windows/README.md).
+Clone repo trước, đặt ZIP model do chủ dự án cung cấp **ngay cạnh README này**,
+rồi chạy trình cài trong hướng dẫn. Model, ảnh mẫu và mật khẩu không được đưa lên GitHub.
+
 ## Chạy cục bộ trên Windows
 
 Dùng Git và Python 3.11 64-bit. Mở PowerShell:

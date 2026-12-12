@@ -14,3 +14,6 @@ var/
 *.log
 .env
 .streamlit/secrets.toml
+/*.zip
+/*.zip.sha256
+/private-model/
