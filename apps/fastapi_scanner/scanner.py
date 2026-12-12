@@ -25,8 +25,8 @@ LABELS = {
     "non_web": "Nội dung không phải liên kết HTTP(S)",
     "unsupported_web": "Không thể đánh giá liên kết này",
     "not_assessed": "Đã đọc liên kết; chưa đánh giá nguy cơ",
-    "elevated_risk": "Điểm nguy cơ đạt hoặc vượt ngưỡng",
-    "below_threshold": "Điểm nguy cơ dưới ngưỡng",
+    "elevated_risk": "Dự đoán: Liên kết độc hại",
+    "below_threshold": "Dự đoán: Liên kết lành tính",
 }
 
 

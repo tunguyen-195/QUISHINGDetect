@@ -14,6 +14,13 @@ Lần đầu, lệnh dùng WinGet để cài công cụ còn thiếu, xác minh 
 
 Lệnh tự kiểm sáu ảnh qua API/mobile, chạy gateway có mật khẩu, kiểm đúng listener loopback, mở tunnel và kiểm sáu ảnh qua HTTPS. Chỉ sau `PUBLIC_PASS` mới in `Phone (HTTPS)` để giao cho điện thoại. Dùng **Q** hoặc **Ctrl+C** trong cùng cửa sổ để đóng tunnel, gateway và ba dịch vụ. Nếu một bước lỗi thì các dịch vụ do lần chạy này mở sẽ được dừng. Bằng chứng máy nằm ngoài Git ở `state\install.json` và `state\{local,gateway,public}-*.json`; kiểm Wi-Fi/4G/camera thật theo mục 4. Chạy cùng lệnh với `-LocalOnly` để thử toàn bộ phần cục bộ, bao gồm cổng có mật khẩu, khi không muốn kết nối Cloudflare. Các lệnh riêng bên dưới dùng khi cần chẩn đoán; không chạy song song với lệnh tổng.
 
+Nếu máy đã có Git, Python 3.11 x64, Caddy và cloudflared nhưng không tải được từ
+GitHub/PyPI, có thể clone từ Git bundle và đặt `$env:QR_DEMO_WHEELHOUSE` trỏ tới
+thư mục chứa các tệp `.whl` khớp `requirements-dev-win311.txt`. Chạy
+`.\run-demo.ps1 -LocalOnly` để cài bằng các tệp đó và diễn tập trên máy; pip
+vẫn kiểm hash. Muốn có link điện thoại qua Internet, máy chạy tunnel vẫn cần
+được phép kết nối ra Cloudflare.
+
 ## 1. Cài phần mềm và clone
 
 Dùng Windows 10/11 x64 còn được cập nhật, PowerShell 5.1+, SSD cục bộ với ít nhất 4 GiB trống ở nơi cài và chỗ trống cho TEMP/pip. Nên có 8 GiB RAM. Cần quyền cài phần mềm, DNS và HTTPS tới GitHub, PyPI/CDN, nguồn WinGet và Cloudflare. Tunnel cần kết nối **ra** Cloudflare trên cổng 7844 (QUIC/UDP hoặc HTTP2/TCP); điện thoại cần HTTPS/443. Không cần GPU, Docker, Node, máy chủ DB, IP tĩnh hoặc mở cổng router.

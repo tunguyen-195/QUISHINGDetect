@@ -48,7 +48,7 @@ def scan():
                 st.error("Không đọc được ảnh. Kiểm tra định dạng và kích thước.")
     result = st.session_state.get("scan_result")
     if result:
-        st.write(result["status_label"])
+        st.subheader(result["status_label"])
         if result["risk_score"] is not None:
             st.write(f'Điểm nguy cơ: {result["risk_score"]:.3f}; ngưỡng: {result["threshold"]:.3f}.')
             st.caption("Điểm từ nội dung URL, không xác nhận trang đích an toàn.")

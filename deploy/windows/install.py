@@ -73,6 +73,11 @@ def main():
     for tool in ("git","cloudflared","caddy"):
         need(shutil.which(tool), f"Missing {tool}; follow deploy/windows/README.md")
     commit = checked_code()
+    source = ["--index-url", "https://pypi.org/simple"]
+    if wheels := os.environ.get("QR_DEMO_WHEELHOUSE"):
+        directory = Path(wheels).resolve()
+        need(directory.is_dir() and any(directory.glob("*.whl")), "QR_DEMO_WHEELHOUSE must contain Windows Python 3.11 wheels")
+        source = ["--no-index", "--find-links", directory.as_uri()]
     root = base()
     need(not root.exists(), "State already exists. To resume use station.ps1; for a new install choose a new QR_DEMO_BASE")
     parent = next(p for p in root.parents if p.exists())
@@ -89,7 +94,7 @@ def main():
         dst.write_bytes(blob)
     python = root / "venv" / "Scripts" / "python.exe"
     subprocess.run([sys.executable,"-I","-m","venv",root/"venv"],check=True)
-    subprocess.run([python,"-I","-m","pip","--isolated","install","--index-url","https://pypi.org/simple",
+    subprocess.run([python,"-I","-m","pip","--isolated","--disable-pip-version-check","install",*source,
                     "--only-binary=:all:","--require-hashes","-r","requirements-dev-win311.txt"],cwd=REPO,check=True)
     subprocess.run([python,"-I","-m","pip","check"],cwd=REPO,check=True)
     env = {k:v for k,v in os.environ.items() if not k.upper().startswith(("QUISHING_", "PYTHON", "PYTEST_"))}

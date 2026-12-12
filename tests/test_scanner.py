@@ -71,8 +71,11 @@ def test_no_model_returns_no_score_and_test_model_obeys_same_result_contract():
     model = ModelProbe()
     result = ScannerService(model).scan(content)
     assert (result.status, result.risk_score, result.threshold) == ("elevated_risk", 0.7, 0.7)
+    assert result.response()["status_label"] == "Dự đoán: Liên kết độc hại"
     assert model.calls == [payload]
-    assert ScannerService(ModelProbe(0.4)).scan(content).status == "below_threshold"
+    below = ScannerService(ModelProbe(0.6999)).scan(content)
+    assert below.status == "below_threshold"
+    assert below.response()["status_label"] == "Dự đoán: Liên kết lành tính"
 
 
 @pytest.mark.parametrize(("content", "status_code"), [
