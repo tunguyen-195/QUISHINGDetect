@@ -97,3 +97,8 @@ sao chép nguyên URL, mở Safari hoặc Chrome từ màn hình chính rồi d�
 Nếu vẫn lỗi, so sánh trên hai máy cùng thời điểm: hộp đăng nhập/401 là đã đến cổng xác thực;
 lỗi DNS hoặc lỗi Cloudflare cần kiểm URL, mạng và connector trên laptop.
 Trang hướng dẫn 401 chỉ hiển thị nếu trình duyệt cho phép hiển thị nội dung phản hồi đó.
+
+Nếu launcher báo **HTTP 429 khi tạo Quick Tunnel**, Cloudflare chưa cấp URL mới.
+Giữ phiên đang hoạt động nếu có; chờ rồi mới thử tạo phiên khác. Không cần tạo
+một tunnel cho mỗi người xem. Nếu DNS báo `NXDOMAIN` với link cũ, kiểm tra
+dòng `Phone (HTTPS)` của phiên hiện tại trước khi đổi mạng hay mật khẩu.

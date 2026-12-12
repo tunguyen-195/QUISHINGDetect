@@ -36,3 +36,18 @@ def test_early_exit_is_reported(session):
         p.wait(timeout=10)
         with pytest.raises(RuntimeError, match="code 7"):
             session.wait_event(events, [("connector", p)], 1, "unexpected timeout")
+
+
+@pytest.mark.parametrize(("line", "reason"), [
+    ("quick tunnel provisioning failed with status 429: [10000] Tunnelstore request failed", "HTTP 429"),
+    ("failed to parse quick Tunnel ID: invalid UUID length: 0", "no usable Quick Tunnel ID"),
+])
+def test_provisioning_failure_reaches_operator_after_connector_exit(session, line, reason):
+    # A fast exit should preserve the reason without exposing the rest of stderr.
+    code = "import sys; print(sys.argv[1], file=sys.stderr); sys.exit(1)"
+    with session.child("connector", [sys.executable, "-c", code, line + " PRIVATE_MARKER"],
+                       watch=session.tunnel_event) as (proc, events):
+        proc.wait(timeout=10)
+        with pytest.raises(RuntimeError, match=reason) as error:
+            session.wait_event(events, [("connector", proc)], 2, "no URL")
+        assert "PRIVATE_MARKER" not in str(error.value)

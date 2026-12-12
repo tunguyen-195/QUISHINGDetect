@@ -36,6 +36,17 @@ def tunnel_url(line):
     return match.group(1) if match else None
 
 
+def tunnel_event(line):
+    # Report known provisioning failures without forwarding connector output.
+    if "quick tunnel provisioning failed with status 429" in line.lower():
+        return RuntimeError("Cloudflare rate-limited creation of the Quick Tunnel (HTTP 429). "
+                            "No new phone URL was issued. Wait before starting another tunnel.")
+    if "failed to parse quick tunnel id: invalid uuid length: 0" in line.lower():
+        return RuntimeError("Cloudflare returned no usable Quick Tunnel ID. No new phone URL was issued. "
+                            "Check the cloudflared version and retry later.")
+    return tunnel_url(line)
+
+
 def own_process_tree():
     """Windows closes this non-inheritable job handle on exit, even on terminal loss."""
     size = ctypes.c_size_t
@@ -107,11 +118,15 @@ def alive(*processes):
 def wait_event(events, live, timeout, message):
     end = time.monotonic() + timeout
     while time.monotonic() < end:
-        alive(*live)
         try:
-            return events.get(timeout=0.2)
+            event = events.get(timeout=0.2)
         except queue.Empty:
-            pass
+            alive(*live)
+            continue
+        if isinstance(event, RuntimeError):
+            raise event
+        alive(*live)
+        return event
     raise RuntimeError(message)
 
 
@@ -209,7 +224,7 @@ def session(local_only):
         print(f"Desktop: http://{HOST}:{desktop}  |  Mobile on this PC: http://{HOST}:{mobile}")
         if not local_only:
             tunnel, urls = start("tunnel", ["cloudflared","tunnel","--no-autoupdate","--url",f"http://{HOST}:{gate}"],
-                                 watch=tunnel_url)
+                                 watch=tunnel_event)
             live.append(("Cloudflare Tunnel",tunnel))
             url = wait_event(urls,live,75,"No Quick Tunnel URL. Check DNS/HTTPS and outbound Cloudflare port 7844.")
             wait_edge(url, live)
